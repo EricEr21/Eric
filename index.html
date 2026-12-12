@@ -1,172 +1,777 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Eric 的个人主页" />
-  <title>Eric · 个人主页</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #070911;
-      --surface: rgba(18, 21, 33, 0.72);
-      --border: rgba(255, 255, 255, 0.1);
-      --text: #f5f7fb;
-      --muted: #a5adc4;
-      --accent: #7c9cff;
-      --accent-soft: rgba(124, 156, 255, 0.18);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eric — Hi, I'm Eric</title>
+<meta name="description" content="Eric — law applicant, Beijing. Philosophy, geopolitics, institutions, football, fiction. Model UN, debate, and writing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --paper:#FBFAF7;
+  --ink:#15171A;
+  --muted:#6B6862;
+  --rule:#DAD5CA;
+  --accent:#7A1F2B;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono","SF Mono","Cascadia Mono",Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-weight:500;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 5vw}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tnum{font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:10px 14px;z-index:99}
+.skip:focus{left:8px}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+nav{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--rule);background:rgba(251,250,247,.96);backdrop-filter:blur(4px)}
+nav .row{display:flex;align-items:center;justify-content:space-between;height:56px}
+nav .brand{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+nav .brand b{color:var(--accent);font-weight:500}
+nav ul{display:flex;gap:26px;list-style:none}
+nav ul a{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+nav ul a:hover{color:var(--ink)}
+nav ul a.on{color:var(--ink)}
+nav ul a.on::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--accent);vertical-align:middle;margin-right:8px}
 
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 20% 20%, rgba(91, 121, 255, 0.16), transparent 42%),
-        radial-gradient(circle at 80% 80%, rgba(122, 72, 255, 0.14), transparent 45%),
-        var(--bg);
-      overflow-x: hidden;
-    }
+section{padding:104px 0}
+section .head{margin-bottom:44px}
+section .head .mono{display:block;margin-bottom:14px}
+section h2{font-family:var(--serif);font-weight:700;font-size:40px;line-height:1.12;letter-spacing:-.01em}
+section .head .rule{height:1px;background:var(--rule);margin-top:24px}
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(circle at center, #000 25%, transparent 78%);
-    }
+/* HERO */
+.hero{position:relative;overflow:hidden;min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:140px 0 72px;border-bottom:1px solid var(--rule)}
+.hero-collage{position:absolute;inset:0;z-index:0;column-count:4;column-gap:8px;padding:8px}
+.hero-collage img{width:100%;display:block;margin-bottom:8px;border-radius:3px;object-fit:cover}
+.hero-collage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,17,26,.84),rgba(15,17,26,.6))}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-weight:800;font-size:clamp(32px,4.8vw,62px);line-height:1.06;letter-spacing:-.015em;max-width:20ch;color:var(--paper);text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.hero-title{display:flex;align-items:center;gap:28px}
+.hero-illus{width:88px;height:103px;flex-shrink:0;color:var(--paper)}
+.hero .lead{font-weight:500;font-size:clamp(22px,2.8vw,34px);line-height:1.25;margin-top:22px;max-width:26ch;color:rgba(251,250,247,.9);text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.hero .role{margin-top:26px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--ink)}
+.hero .interests{margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink)}
+.hero .langs{margin-top:26px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.hero .acts{margin-top:44px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hero .acts a{color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:2px}
+.hero .acts a:hover{color:var(--accent)}
 
-    main {
-      position: relative;
-      width: min(100%, 680px);
-      padding: 64px 48px 40px;
-      text-align: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(18px);
-      animation: rise 700ms ease-out both;
-    }
+/* ABOUT */
+.about .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.about .bio{grid-column:1/8}
+.about .bio p{margin-bottom:18px;max-width:52ch}
+.about .side{grid-column:9/13}
+.about .side .blk{border-top:1px solid var(--rule);padding-top:12px;margin-bottom:26px}
+.about .side .blk .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.about .side .blk .v{font-size:16px}
 
-    .avatar {
-      width: 92px;
-      height: 92px;
-      margin: 0 auto 28px;
-      display: grid;
-      place-items: center;
-      font-size: 38px;
-      font-weight: 650;
-      letter-spacing: -0.04em;
-      color: #fff;
-      background: linear-gradient(145deg, #6f8dff, #9a6bff);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 26px;
-      box-shadow: 0 16px 40px rgba(91, 121, 255, 0.35);
-    }
+/* interests — static sections */
+.about .interests-list{grid-column:1/13;margin-top:36px}
+.int{border-top:1px solid var(--rule)}
+.int:last-child{border-bottom:1px solid var(--rule)}
+.int-head{width:100%;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:baseline;padding:18px 0}
+.int-head .n{grid-column:1/4;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.int-head .t{grid-column:4/13;font-size:16px;color:var(--muted)}
+.int-body{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:0 0 32px}
+.int-body .detail{grid-column:1/8;font-size:16px}
+.int-body .ph{grid-column:9/13;border:1px dashed var(--rule);min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:20px}
+.int-body .ph .cap{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 
-    .eyebrow {
-      margin-bottom: 14px;
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-    }
+/* PROJECTS — accordion cards */
+.pcard{border-top:1px solid var(--rule)}
+.pcard-head{width:100%;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:baseline;background:none;border:none;padding:22px 0;cursor:pointer;text-align:left;font-family:var(--serif)}
+.pcard-head .pt{grid-column:1/4;font-weight:700;font-size:26px;color:var(--ink)}
+.pcard-head .ps{grid-column:4/9;font-size:16px;color:var(--muted)}
+.pcard-head .pm{grid-column:9/12;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.pcard-head .ch{grid-column:12/13;font-family:var(--serif);font-size:34px;line-height:1;color:var(--accent);text-align:center;width:48px;height:48px;border:2px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .25s ease,background .2s ease,color .2s ease}
+.pcard-head:hover .ch{background:var(--accent);color:var(--paper)}
+.pcard-head:hover .pt{color:var(--accent)}
+.pcard-body{display:none;padding:8px 0 40px}
+.pcard.open .pcard-body{display:block}
+.pcard.open .ch{transform:rotate(45deg)}
 
-    h1 {
-      margin-bottom: 24px;
-      font-size: clamp(48px, 10vw, 76px);
-      font-weight: 700;
-      letter-spacing: -0.055em;
-      line-height: 1;
-    }
+.subhead{margin:40px 0 16px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.story{max-width:62ch}
+.story .s{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
+.story .s:first-child{margin-top:0}
+.story p{font-size:17px}
+.mun-timeline{margin-top:6px}
+.tl-item{display:grid;grid-template-columns:64px 20px 1fr;padding-bottom:24px}
+.tl-item:last-child{padding-bottom:0}
+.tl-year{font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right;padding-right:12px;padding-top:2px}
+.tl-rail{position:relative}
+.tl-rail::before{content:"";position:absolute;left:50%;top:0;bottom:-20px;width:3px;background:linear-gradient(180deg,#9a7a4a,#7a5c34);border-radius:2px;transform:translateX(-50%)}
+.tl-item:last-child .tl-rail::before{display:none}
+.tl-dot{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:var(--accent);z-index:1}
+.tl-body{padding-left:12px}
+.tl-role{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.tl-desc{font-size:16px;line-height:1.5;margin:0}
+.gavel-top{position:relative;height:40px}
+.gavel-head{position:absolute;left:74px;top:0;width:100px;height:auto;transform:translateX(-50%)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.slot{border:1px dashed var(--rule);min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px}
+.slot .cap{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.essay-link{display:block;margin-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.essay-link:hover{text-decoration:underline}
+.cert-link{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.cert-link:hover{text-decoration:underline}
+.cert-link + .cert-link{margin-left:28px}
+.int-body .detail.wide{grid-column:1/13}
+.int-body .cert-link{grid-column:1/13}
+.bookshelf{grid-column:1/13;position:relative;display:flex;align-items:flex-end;gap:2px;padding:28px 12px 16px;margin-top:16px;background:linear-gradient(180deg,#6f5836 0%,#584429 100%);border-bottom:10px solid #3d2f1f;border-radius:6px 6px 4px 4px;box-shadow:0 16px 28px -16px rgba(0,0,0,.55)}
+.book{position:relative;flex:1 1 0;min-width:0;height:var(--h,180px);border-radius:2px 4px 4px 2px;display:flex;align-items:center;justify-content:center;cursor:pointer;outline:none;box-shadow:inset 3px 0 3px -1px rgba(255,255,255,.26),inset -4px 0 5px -2px rgba(0,0,0,.30),0 2px 4px rgba(0,0,0,.45);transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease}
+.book::before{content:"";position:absolute;left:5px;top:4px;bottom:4px;width:1px;background:rgba(255,255,255,.16)}
+.book:hover,.book:focus-visible{transform:translateY(-22px) scale(1.04);box-shadow:inset 3px 0 3px -1px rgba(255,255,255,.26),inset -4px 0 5px -2px rgba(0,0,0,.30),0 26px 34px -14px rgba(0,0,0,.6);z-index:3}
+.book .spine{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;color:#f5efe2;overflow:hidden;max-height:calc(100% - 18px)}
+.book .spine .ti{font-family:var(--serif);font-size:15px;line-height:1.15;letter-spacing:.02em}
+.book.b1{background:linear-gradient(90deg,#24493c,#2f6b5d)}
+.book.b2{background:linear-gradient(90deg,#776c5a,#a0927a)}
+.book.b3{background:linear-gradient(90deg,#581922,#7a2430)}
+.book.b4{background:linear-gradient(90deg,#1b2b3d,#253a52)}
+.book.b5{background:linear-gradient(90deg,#343b1f,#4b5130)}
+.book.b6{background:linear-gradient(90deg,#694020,#8a5a2e)}
+.book.b7{background:linear-gradient(90deg,#2f3f5e,#3c4a63)}
+.book.b8{background:linear-gradient(90deg,#254c5e,#2f5d73)}
+.book.b9{background:linear-gradient(90deg,#2c2438,#3b2f43)}
+.book-pop{position:absolute;bottom:calc(100% + 26px);left:50%;transform:translateX(-50%) translateY(8px);width:230px;background:var(--ink);color:var(--paper);padding:14px 16px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s cubic-bezier(.22,1,.36,1);z-index:6;box-shadow:0 16px 30px -14px rgba(0,0,0,.5)}
+.book:hover .book-pop,.book:focus-visible .book-pop{opacity:1;transform:translateX(-50%) translateY(0)}
+.book-pop .bt{display:block;font-family:var(--serif);font-size:16px;margin-bottom:6px}
+.book-pop .bc{display:block;font-size:13px;line-height:1.5;opacity:.85}
+.newspaper{grid-column:1/13;border:1px solid var(--rule);background:#fdfcf8;padding:30px 32px}
+.np-mast{text-align:center;border-bottom:3px double var(--ink);padding-bottom:14px}
+.np-name{display:block;font-family:var(--serif);font-weight:700;font-size:32px;line-height:1;letter-spacing:.01em}
+.np-sub{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.np-intro{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--muted);text-align:center;margin:16px 0 4px}
+.np-stories{columns:2;column-gap:40px;margin-top:12px}
+.np-story{break-inside:avoid;margin-bottom:24px}
+.np-head{font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.2;margin:0 0 6px}
+.np-body{font-family:var(--serif);font-size:14px;line-height:1.55;margin:0;text-align:justify}
+.np-rule{border-top:1px solid var(--rule);margin:8px 0 16px}
+.np-date{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+.football-scene{grid-column:1/13;position:relative;background:linear-gradient(180deg,#2f6b3d,#245634);border-radius:6px;padding:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.football-scene svg{width:100%;height:auto;display:block}
+.hs{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;border:2px solid var(--accent);background:rgba(251,250,247,.12);cursor:pointer;display:flex;align-items:center;justify-content:center;outline:none;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.hs:hover,.hs:focus-visible{background:var(--accent);transform:scale(1.1);z-index:4;box-shadow:0 0 0 6px rgba(122,31,43,.16)}
+.hs-arrow{width:24px;height:24px;color:var(--accent);transform:rotate(var(--rot,0deg));transition:color .2s ease}
+.hs:hover .hs-arrow,.hs:focus-visible .hs-arrow{color:#fff}
+.hs-pop{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(6px);width:230px;background:var(--ink);color:var(--paper);padding:12px 14px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s cubic-bezier(.22,1,.36,1);z-index:6;box-shadow:0 16px 30px -14px rgba(0,0,0,.5)}
+.hs:hover .hs-pop,.hs:focus-visible .hs-pop{opacity:1;transform:translateX(-50%) translateY(0)}
+.hs-pop .ht{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);opacity:.6;margin-bottom:4px}
+.hs-pop .hb{display:block;font-size:13px;line-height:1.5;color:var(--paper)}
+.hs.down .hs-pop{top:calc(100% + 12px);bottom:auto;transform:translateX(-50%) translateY(-6px)}
+.hs.down:hover .hs-pop,.hs.down:focus-visible .hs-pop{transform:translateX(-50%) translateY(0)}
+.ball-wrap{position:relative;width:280px;height:280px;margin:0 auto;max-width:100%}
+.ball-img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:200px;height:200px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3))}
+.gallery-cat{margin-bottom:48px}
+.gcat-head{font-family:var(--serif);font-weight:700;font-size:24px;margin:0 0 20px}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gslot{border:1px dashed var(--rule);aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:#fdfcf9}
+.gslot .cap{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+figure.gslot{padding:0;overflow:hidden}
+figure.gslot img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery-overlay{position:fixed;inset:0;z-index:100;background:var(--paper);overflow-y:auto;padding:90px 0 80px}
+.gallery-overlay[hidden]{display:none}
+.gallery-close{position:fixed;top:18px;right:18px;z-index:101;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;font-family:var(--mono)}
+.gallery-close:hover{background:var(--ink);color:var(--paper)}
+.mapbox{grid-column:1/13;height:540px;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:#e6e3dc}
+.mapbox .leaflet-container{background:#e6e3dc}
+.now-list{list-style:none;margin:0;padding:0}
+.now-list li{padding:16px 0;border-bottom:1px solid var(--rule);font-size:20px;font-family:var(--serif);display:flex;gap:16px;align-items:baseline}
+.now-list li::before{content:"●";color:var(--accent);font-size:10px;flex-shrink:0}
+.now-list li:last-child{border-bottom:none}
+.leaflet-tile-pane{filter:grayscale(1) brightness(1.04) opacity(.82)}
+.map-tip{background:var(--ink);color:var(--paper);border:none;border-radius:6px;padding:10px 12px;box-shadow:0 12px 24px -10px rgba(0,0,0,.5)}
+.map-tip::before{display:none}
+.map-tip .mp-name{display:block;font-family:var(--serif);font-weight:700;font-size:14px;margin-bottom:6px;color:var(--paper)}
+.map-tip .mp-photo{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:rgba(251,250,247,.7);border:1px dashed rgba(251,250,247,.35);padding:6px;text-align:center;border-radius:3px}
+.blocks{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;row-gap:26px}
+.block{grid-column:1/13;display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.block .lab{grid-column:1/4;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;padding-top:4px}
+.block .body{grid-column:4/13;font-size:17px}
+.block .body .lead{color:var(--accent)}
+.evid{list-style:none}
+.evid li{margin-bottom:6px}
+.evid li::before{content:"› ";color:var(--accent)}
 
-    h1 span {
-      color: var(--accent);
-    }
+.entry{border-top:1px solid var(--rule);padding:16px 0;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:baseline}
+.entry .yr{grid-column:1/3;font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.entry .t{grid-column:3/9;font-weight:600;font-size:18px}
+.entry .d{grid-column:9/13;font-size:15px;color:var(--muted)}
+.entry .d b{color:var(--ink);font-weight:600}
 
-    .intro {
-      max-width: 520px;
-      margin: 0 auto;
-      color: var(--muted);
-      font-size: clamp(16px, 2.4vw, 19px);
-      line-height: 1.9;
-    }
+/* record */
+.record .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.record .bar button{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:none;border:1px solid var(--rule);padding:6px 13px;cursor:pointer}
+.record .bar button.on{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.record .act{margin-bottom:36px}
+.record .act h3{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.record .act h3 .rn{color:var(--accent)}
+.record .rows{border-top:1px solid var(--rule)}
+.record .row{display:grid;grid-template-columns:52px 1fr 2fr 1.5fr 1fr;gap:16px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px;align-items:baseline;transition:opacity .12s,transform .12s}
+.record .row .idx{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.record .row .yr{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.record .row .cf{font-weight:600;font-size:16px}
+.record .row .aw{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink)}
+.record .row .aw.hi{color:var(--accent)}
+.record .row .aw.soft{color:var(--muted)}
+.record .row .cm{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.record .row.hidden{display:none}
+.record .future{margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted)}
 
-    .divider {
-      width: 48px;
-      height: 3px;
-      margin: 32px auto 0;
-      border-radius: 99px;
-      background: linear-gradient(90deg, var(--accent), transparent);
-    }
+.contact{border-top:1px solid var(--rule);padding:64px 0 96px}
+.contact .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.contact .name{grid-column:1/7;font-size:26px;font-weight:700}
+.contact .meta{grid-column:8/13;text-align:right;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted);line-height:2}
+.contact .meta a{color:var(--accent)}
 
-    footer {
-      margin-top: 28px;
-      color: rgba(165, 173, 196, 0.65);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-    }
+.reveal{opacity:0;transform:translateY(8px);transition:opacity .18s ease-out,transform .18s ease-out}
+.reveal.in{opacity:1;transform:none}
 
-    @keyframes rise {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @media (max-width: 520px) {
-      body {
-        padding: 18px;
-      }
-
-      main {
-        padding: 48px 24px 32px;
-        border-radius: 22px;
-      }
-
-      .avatar {
-        width: 76px;
-        height: 76px;
-        margin-bottom: 22px;
-        font-size: 32px;
-        border-radius: 22px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      main {
-        animation: none;
-      }
-    }
-  </style>
+@media(max-width:860px){
+  body{font-size:17px}
+  section{padding:72px 0}
+  .hero{min-height:auto;padding:120px 0 56px}
+  .hero-collage{column-count:2}
+  .mapbox{height:380px}
+  .hero-title{gap:16px}
+  .hero-illus{width:56px;height:66px}
+  .about .bio{grid-column:1/13}
+  .about .side{grid-column:1/13;margin-top:8px}
+  .int-head{grid-template-columns:1fr}
+  .int-head .n{grid-column:1/2}
+  .int-head .t{grid-column:1/2;margin-top:6px}
+  .int-body{grid-template-columns:1fr}
+  .int-body .detail{grid-column:1/2}
+  .int-body .detail.wide{grid-column:1/2}
+  .int-body .cert-link{grid-column:1/2}
+  .int-body .ph{grid-column:1/2}
+  .bookshelf{gap:7px;padding:20px 12px 12px;overflow-x:auto}
+  .book{flex:0 0 42px}
+  .book .spine .ti{font-size:13px}
+  .book-pop{width:180px}
+  .newspaper{padding:22px 18px}
+  .np-stories{columns:1}
+  .np-name{font-size:26px}
+  .hs-pop{width:180px}
+  .gallery-grid{grid-template-columns:1fr}
+  .pcard-head{grid-template-columns:1fr auto}
+  .pcard-head .pt{grid-column:1/2}
+  .pcard-head .ps{grid-column:1/2;margin-top:6px}
+  .pcard-head .pm{grid-column:1/2;margin-top:8px;text-align:left}
+  .pcard-head .ch{grid-column:2/3}
+  .block .lab{grid-column:1/13;padding-top:0}
+  .block .body{grid-column:1/13}
+  .entry .yr,.entry .t,.entry .d{grid-column:1/13}
+  .slots{grid-template-columns:1fr}
+  .record .row{grid-template-columns:34px 1fr;gap:4px 12px}
+  .record .row .yr,.record .row .cm,.record .row .aw{grid-column:2}
+  .record .row .cf{grid-column:2;font-size:15px}
+  .record .row .idx{grid-column:1;grid-row:1/5}
+  .contact .name{grid-column:1/13}
+  .contact .meta{grid-column:1/13;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
 </head>
 <body>
-  <main>
-    <div class="avatar" aria-hidden="true">E</div>
-    <p class="eyebrow">Personal Homepage</p>
-    <h1>Eric<span>.</span></h1>
-    <p class="intro">我是 Eric，一名热爱设计与技术的创作者，喜欢用简单的代码构建有温度的数字体验。</p>
-    <div class="divider" aria-hidden="true"></div>
-    <footer>© 2026 ERIC</footer>
-  </main>
+<a class="skip" href="#top">Skip to content</a>
+
+<nav>
+  <div class="wrap row">
+    <span class="brand">Eric</span>
+    <ul>
+      <li><a href="#about" class="nl">About</a></li>
+      <li><a href="#projects" class="nl">Projects</a></li>
+      <li><a href="#currently" class="nl">Currently</a></li>
+      <li><a href="#map" class="nl">Map</a></li>
+      <li><a href="#contact" class="nl">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-collage" aria-hidden="true">
+      <img src="photo-1.jpg" alt="">
+      <img src="collage-2.jpg" alt="">
+      <img src="photo-7.jpg" alt="">
+      <img src="collage-4.jpg" alt="">
+      <img src="photo-8.jpg" alt="">
+      <img src="collage-14.jpg" alt="">
+      <img src="photo-5.jpg" alt="">
+      <img src="collage-7.jpg" alt="">
+      <img src="photo-3.jpg" alt="">
+      <img src="collage-6.jpg" alt="">
+      <img src="photo-4.jpg" alt="">
+      <img src="collage-15.jpg" alt="">
+      <img src="photo-2.jpg" alt="">
+      <img src="collage-18.jpg" alt="">
+      <img src="photo-6.jpg" alt="">
+      <img src="collage-9.jpg" alt="">
+      <img src="photo-10.jpg" alt="">
+      <img src="collage-5.jpg" alt="">
+      <img src="photo-9.jpg" alt="">
+      <img src="collage-11.jpg" alt="">
+      <img src="collage-1.jpg" alt="">
+      <img src="collage-16.jpg" alt="">
+      <img src="collage-3.jpg" alt="">
+      <img src="collage-20.jpg" alt="">
+      <img src="collage-8.jpg" alt="">
+      <img src="collage-13.jpg" alt="">
+      <img src="collage-10.jpg" alt="">
+      <img src="collage-17.jpg" alt="">
+      <img src="collage-12.jpg" alt="">
+      <img src="collage-21.jpg" alt="">
+      <img src="collage-19.jpg" alt="">
+      <img src="collage-22.jpg" alt="">
+      <img src="collage-23.jpg" alt="">
+    </div>
+    <div class="wrap">
+      <div class="hero-title">
+        <h1 class="reveal">Hi, I'm Eric.</h1>
+      </div>
+      <div class="lead reveal">I want to understand how the world works — its ideas, its institutions, its conflicts.</div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="head reveal"><span class="mono">§01 · About</span><h2>Who I am</h2><div class="rule"></div></div>
+      <div class="grid">
+        <div class="bio">
+          <p class="reveal">I'm Eric, a Year 10 student in Beijing applying to study law. I want to understand how the world works — its ideas, its institutions, its conflicts — and I follow that curiosity outside the classroom, not just in it.</p>
+        </div>
+
+        <div class="interests-list">
+          <div class="int">
+            <div class="int-head">
+              <span class="n">Literature</span>
+            </div>
+            <div class="int-body">
+              <div class="detail wide">Reading has been an integral part of my life. These books below changed my perspectives and how I thought of the world.</div>
+              <div class="bookshelf">
+                <div class="book b1" tabindex="0" style="--h:205px">
+                  <span class="spine"><span class="ti">Sophie's World</span></span>
+                  <div class="book-pop"><span class="bt">Sophie's World</span><span class="bc">It turned philosophy from an abstract subject into a story I could follow.</span></div>
+                </div>
+                <div class="book b2" tabindex="0" style="--h:172px">
+                  <span class="spine"><span class="ti">L'Étranger</span></span>
+                  <div class="book-pop"><span class="bt">L'Étranger</span><span class="bc">It made me think about how society judges outsiders, and why that matters.</span></div>
+                </div>
+                <div class="book b3" tabindex="0" style="--h:196px">
+                  <span class="spine"><span class="ti">Zarathustra</span></span>
+                  <div class="book-pop"><span class="bt">Thus Spoke Zarathustra</span><span class="bc">It made me question where values come from and what it means to think for myself.</span></div>
+                </div>
+                <div class="book b4" tabindex="0" style="--h:188px">
+                  <span class="spine"><span class="ti">Three-Body</span></span>
+                  <div class="book-pop"><span class="bt">The Three-Body Problem Trilogy</span><span class="bc">It showed me how large the universe is, and how fragile our assumptions are.</span></div>
+                </div>
+                <div class="book b5" tabindex="0" style="--h:200px">
+                  <span class="spine"><span class="ti">Lord of the Flies</span></span>
+                  <div class="book-pop"><span class="bt">Lord of the Flies</span><span class="bc">It made me think about what happens to rules when nobody is left to enforce them.</span></div>
+                </div>
+                <div class="book b6" tabindex="0" style="--h:178px">
+                  <span class="spine"><span class="ti">The Hobbit</span></span>
+                  <div class="book-pop"><span class="bt">The Hobbit</span><span class="bc">It's the book that made me fall in love with reading.</span></div>
+                </div>
+                <div class="book b7" tabindex="0" style="--h:175px">
+                  <span class="spine"><span class="ti">Striped Pajamas</span></span>
+                  <div class="book-pop"><span class="bt">The Boy in the Striped Pajamas</span><span class="bc">It made me think about how ordinary people can become complicit in injustice.</span></div>
+                </div>
+                <div class="book b8" tabindex="0" style="--h:185px">
+                  <span class="spine"><span class="ti">Long Walk to Water</span></span>
+                  <div class="book-pop"><span class="bt">A Long Walk to Water</span><span class="bc">It showed me how conflict affects real people, and what persistence can do.</span></div>
+                </div>
+                <div class="book b9" tabindex="0" style="--h:195px">
+                  <span class="spine"><span class="ti">Macbeth</span></span>
+                  <div class="book-pop"><span class="bt">Macbeth</span><span class="bc">It made me think about ambition, guilt, and how power changes people.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="int">
+            <div class="int-head">
+              <span class="n">Geopolitics · institutions</span>
+              <span class="t">following how the world actually runs</span>
+            </div>
+            <div class="int-body">
+              <div class="newspaper">
+                <header class="np-mast">
+                  <span class="np-name">The World This Week</span>
+                  <span class="np-sub">A weekly world-news column · by Eric Xiao</span>
+                </header>
+                <p class="np-intro">I follow the news most days — The Economist's "The World in Brief" and AP News — and turn it into a weekly column for The Watcher. A few excerpts:</p>
+                <div class="np-stories">
+                  <article class="np-story">
+                    <span class="np-date">Edition 044 · 9 March 2025</span>
+                    <h3 class="np-head">Ukraine "fully committed" to US talks in Saudi Arabia</h3>
+                    <p class="np-body">President Volodymyr Zelenskyy said he is "fully committed" to talks with America on ending the war — while Iran's supreme leader refused to negotiate under "bullying", and Syria's violence passed a death toll of over 1,000.</p>
+                  </article>
+                  <article class="np-story">
+                    <span class="np-date">Edition 047 · 6 April 2025</span>
+                    <h3 class="np-head">China strikes back with a 34% tariff on all US imports</h3>
+                    <p class="np-body">Beijing announced a 34% tax on all U.S. imports in retaliation to President Trump's new tariffs, as South Korea's court removed its president from office and Hungary began withdrawing from the International Criminal Court.</p>
+                  </article>
+                  <article class="np-story">
+                    <span class="np-date">Edition 060 · 6 July 2025</span>
+                    <h3 class="np-head">Europe pledges to ramp up support for Ukraine</h3>
+                    <p class="np-body">European defense ministers pledged to increase pressure on Russia after an air assault on Kyiv, while Israel prepared to slow aid into northern Gaza.</p>
+                  </article>
+                  <article class="np-story">
+                    <span class="np-date">Edition 078 · 9 November 2025</span>
+                    <h3 class="np-head">US–Iran tensions rise as Trump weighs military action</h3>
+                    <p class="np-body">Iran said it would strike American bases in the Middle East in response to any attack, as a U.S. court reinstated many of President Trump's tariffs.</p>
+                  </article>
+                </div>
+                <div class="np-rule"></div>
+                <a class="cert-link" href="#">Read all my articles ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="int">
+            <div class="int-head">
+              <span class="n">Football</span>
+            </div>
+            <div class="int-body">
+              <div class="football-scene">
+                <div class="ball-wrap">
+                  <img class="ball-img" src="ball.webp" alt="Football">
+                  <button class="hs down" style="left:140px;top:22px;--rot:90deg" aria-label="How it started"><svg class="hs-arrow" viewBox="0 0 24 24"><path d="M4 12 H18 M12 6 L18 12 L12 18" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="hs-pop"><span class="ht">How it started</span><span class="hb">I started playing at 8 with my friends at school, joined a club in Hong Kong, and kept going from there.</span></span></button>
+                  <button class="hs" style="left:252px;top:104px;--rot:135deg" aria-label="How I play"><svg class="hs-arrow" viewBox="0 0 24 24"><path d="M4 12 H18 M12 6 L18 12 L12 18" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="hs-pop"><span class="ht">How I play</span><span class="hb">I play for Club Football FC.</span></span></button>
+                  <button class="hs" style="left:209px;top:235px;--rot:225deg" aria-label="What it changed in me"><svg class="hs-arrow" viewBox="0 0 24 24"><path d="M4 12 H18 M12 6 L18 12 L12 18" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="hs-pop"><span class="ht">What it changed in me</span><span class="hb">It's an important part of my life — it helps me relieve stress.</span></span></button>
+                  <button class="hs" style="left:71px;top:235px;--rot:315deg" aria-label="What I've learned"><svg class="hs-arrow" viewBox="0 0 24 24"><path d="M4 12 H18 M12 6 L18 12 L12 18" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="hs-pop"><span class="ht">What I've learned</span><span class="hb">Teamwork — and learning never to give up.</span></span></button>
+                  <button class="hs" style="left:28px;top:104px;--rot:45deg" aria-label="Where I'm going"><svg class="hs-arrow" viewBox="0 0 24 24"><path d="M4 12 H18 M12 6 L18 12 L12 18" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="hs-pop"><span class="ht">Where I'm going</span><span class="hb">To play varsity when I'm old enough, and keep my love for the game.</span></span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="projects">
+    <div class="wrap">
+      <div class="head reveal"><span class="mono">§02 · Projects</span><h2>What I do with that curiosity</h2><div class="rule"></div></div>
+
+      <!-- CARD 1: Model UN -->
+      <div class="pcard">
+        <button class="pcard-head" aria-expanded="false">
+          <span class="pt">Model United Nations</span>
+          <span class="ps">four years, delegate → chair → Secretary-General</span>
+          <span class="pm">16 conferences · 6 chaired</span>
+          <span class="ch">+</span>
+        </button>
+        <div class="pcard-body">
+          <div class="story">
+            <p class="s">How I got into it</p>
+            <p>I was always interested in politics and government, but I was afraid of public speaking. A friend brought me into Model UN — and it changed my life.</p>
+            <p class="s">What it became</p>
+            <div class="mun-timeline">
+              <div class="gavel-top" aria-hidden="true">
+                <svg class="gavel-head" viewBox="0 0 120 42">
+                  <rect x="8" y="8" width="104" height="18" rx="9" fill="#8a6a42"/>
+                  <circle cx="15" cy="17" r="7.5" fill="#7a5c34"/>
+                  <circle cx="105" cy="17" r="7.5" fill="#7a5c34"/>
+                  <rect x="16" y="10" width="88" height="4" rx="2" fill="#9a7a4a" opacity=".5"/>
+                  <rect x="51" y="6" width="18" height="22" rx="3" fill="#c9a227"/>
+                  <rect x="54" y="9" width="12" height="2.5" fill="#e8c95a" opacity=".7"/>
+                  <rect x="56" y="28" width="8" height="8" rx="2" fill="#7a5c34"/>
+                </svg>
+              </div>
+              <div class="tl-item">
+                <div class="tl-year">2024</div>
+                <div class="tl-rail"><span class="tl-dot"></span></div>
+                <div class="tl-body"><span class="tl-role">Delegate</span><p class="tl-desc">First conferences — SISMUN, BEIMUN Jr., WYMUN — and my first awards. First out-of-city trip: SISMUN, Shenzhen.</p></div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-year">2025</div>
+                <div class="tl-rail"><span class="tl-dot"></span></div>
+                <div class="tl-body"><span class="tl-role">Delegate · logistics</span><p class="tl-desc">BRITMUN's first edition — Most Outstanding Delegate.</p></div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-year">2026</div>
+                <div class="tl-rail"><span class="tl-dot"></span></div>
+                <div class="tl-body"><span class="tl-role">Deputy Secretary-General · chair</span><p class="tl-desc">BRITMUN II; chaired six committees; delegations to Shanghai, Tianjin, and Seoul.</p></div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-year">2027</div>
+                <div class="tl-rail"><span class="tl-dot"></span></div>
+                <div class="tl-body"><span class="tl-role">Secretary-General</span><p class="tl-desc">BRITMUN III — the conference now reaches Beijing → Xi'an → Tokyo.</p></div>
+              </div>
+            </div>
+            <p class="s">What it gave me</p>
+            <p>It made me far more confident speaking in public, and it taught me to research, to think critically, and to understand politics and where different countries stand. That confidence became the foundation everything else has built on.</p>
+          </div>
+
+          <div class="subhead">Photos &amp; certificates</div>
+          <a class="cert-link photos-link" href="#gallery">Photos ↗</a>
+          <a class="cert-link" href="#">View all certificates ↗</a>
+
+          <div class="subhead">The record</div>
+          <div class="record">
+            <div class="bar">
+              <button class="on" data-f="all">All</button>
+              <button data-f="delegate">Delegate</button>
+              <button data-f="chair">Chair</button>
+              <button data-f="secretariat">Secretariat</button>
+            </div>
+            <div class="act" data-act="delegate">
+              <h3><span class="rn">Act I</span> — Argue · delegate, 2024–2026</h3>
+              <div class="rows">
+                <div class="row"><span class="idx">01</span><span class="yr">2024</span><span class="cf">SISMUN</span><span class="aw">Honorable Mention</span><span class="cm">GA1</span></div>
+                <div class="row"><span class="idx">02</span><span class="yr">2024</span><span class="cf">BEIMUN Jr. II</span><span class="aw soft">Most Passionate Delegate</span><span class="cm">GA1</span></div>
+                <div class="row"><span class="idx">03</span><span class="yr">2024</span><span class="cf">WYMUN</span><span class="aw">Honorable Mention</span><span class="cm">HRC</span></div>
+                <div class="row"><span class="idx">04</span><span class="yr">2025</span><span class="cf">DIMUN XV</span><span class="aw hi">Best Delegate</span><span class="cm">ECOSOC</span></div>
+                <div class="row"><span class="idx">05</span><span class="yr">2025</span><span class="cf">BRITMUN 2025</span><span class="aw hi">Most Outstanding Delegate</span><span class="cm">SC</span></div>
+                <div class="row"><span class="idx">06</span><span class="yr">2025</span><span class="cf">CANMUN IV</span><span class="aw hi">Outstanding Delegate</span><span class="cm">UNDC</span></div>
+                <div class="row"><span class="idx">07</span><span class="yr">2025</span><span class="cf">BEIMUN Jr. III</span><span class="aw hi">Best Delegate</span><span class="cm">SC</span></div>
+                <div class="row"><span class="idx">08</span><span class="yr">2026</span><span class="cf">TIANMUN XIII</span><span class="aw soft">Most Improved Delegate</span><span class="cm">DA</span></div>
+                <div class="row"><span class="idx">09</span><span class="yr">2026</span><span class="cf">WYMUN II</span><span class="aw">Honorable Mention</span><span class="cm">ECOSOC</span></div>
+                <div class="row"><span class="idx">10</span><span class="yr">2026</span><span class="cf">CISSMUN XV</span><span class="aw">Honorable Mention</span><span class="cm">UNICEF</span></div>
+              </div>
+            </div>
+            <div class="act" data-act="chair">
+              <h3><span class="rn">Act II</span> — Enforce · chair, 2026</h3>
+              <div class="rows">
+                <div class="row"><span class="idx">11</span><span class="yr">2026</span><span class="cf">BRITMUN II</span><span class="aw hi">Deputy Secretary-General + President</span><span class="cm">GA1</span></div>
+                <div class="row"><span class="idx">12</span><span class="yr">2026</span><span class="cf">BCISMUN III</span><span class="aw hi">President</span><span class="cm">HRC</span></div>
+                <div class="row"><span class="idx">13</span><span class="yr">2026</span><span class="cf">CANMUN V</span><span class="aw">Deputy President</span><span class="cm">GA</span></div>
+                <div class="row"><span class="idx">14</span><span class="yr">2026</span><span class="cf">BEIMUN Jr. IV</span><span class="aw">Deputy President</span><span class="cm">SC</span></div>
+                <div class="row"><span class="idx">15</span><span class="yr">2026</span><span class="cf">SEOMUN XXIX</span><span class="aw">Deputy Assistant President</span><span class="cm">UNOOSA</span></div>
+                <div class="row"><span class="idx">16</span><span class="yr">2026</span><span class="cf">WYMUN III</span><span class="aw hi">President</span><span class="cm">GA2</span></div>
+              </div>
+            </div>
+            <div class="act" data-act="secretariat">
+              <h3><span class="rn">Act III</span> — Write · secretariat, 2025–2027</h3>
+              <div class="rows">
+                <div class="row"><span class="idx">17</span><span class="yr">2025</span><span class="cf">BRITMUN 2025</span><span class="aw">Logistics support (also delegate)</span><span class="cm">—</span></div>
+                <div class="row"><span class="idx">18</span><span class="yr">2026</span><span class="cf">BRITMUN II</span><span class="aw">Deputy Secretary-General</span><span class="cm">—</span></div>
+                <div class="row"><span class="idx">19</span><span class="yr">2027</span><span class="cf">BRITMUN 2027</span><span class="aw hi">Secretary-General</span><span class="cm">—</span></div>
+              </div>
+            </div>
+            <div class="future">Confirmed future — BEIMUN XXXIV (Deputy President, GA1) · DIMUN XVII (President, ECOSOC) · BRITMUN 2027 (Secretary-General)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2: Debate -->
+      <div class="pcard">
+        <button class="pcard-head" aria-expanded="false">
+          <span class="pt">Debate</span>
+          <span class="ps">British Parliamentary — came to it through Model UN</span>
+          <span class="pm">2 titles</span>
+          <span class="ch">+</span>
+        </button>
+        <div class="pcard-body">
+          <div class="story">
+            <p class="s">How I got into it</p>
+            <p>My teacher suggested this opportunity to me, and I wanted to broaden my horizons.</p>
+            <p class="s">What it became</p>
+            <p>Two British Parliamentary debates in one academic year — second place as Prime Minister, then first place as Leader of Opposition.</p>
+            <p class="s">What it gave me</p>
+            <p>It sharpened my impromptu and persuasive speaking — the confidence Model UN had given me, pushed further. Model UN taught me to argue a prepared position; debate taught me to think on my feet and convince in the moment.</p>
+          </div>
+
+          <div class="subhead">Photos &amp; certificates</div>
+          <a class="cert-link" href="#">View certificates ↗</a>
+        </div>
+      </div>
+
+      <!-- CARD 3: Writing -->
+      <div class="pcard">
+        <button class="pcard-head" aria-expanded="false">
+          <span class="pt">Writing</span>
+          <span class="ps">two John Locke essay competition entries</span>
+          <span class="pm">Commendation · High Commendation</span>
+          <span class="ch">+</span>
+        </button>
+        <div class="pcard-body">
+          <div class="story">
+            <p class="s">How I got into it</p>
+            <p>I was intrigued by the essay questions on the website and started researching some of them.</p>
+            <p class="s">What it became</p>
+            <p>Two John Locke essay competition entries, one year apart.</p>
+            <div class="entry"><span class="yr">Earlier</span><span class="t">"Since 1920, twenty-one presidents and prime ministers from nine countries have been graduates of Philosophy, Politics &amp; Economics (PPE) at Oxford. Would it have been better if they have studied history?"<a class="essay-link" href="#">Read the essay ↗</a></span><span class="d"><b>Commendation</b> · PPE / history</span></div>
+            <div class="entry"><span class="yr">Later</span><span class="t">"Should vaccination be mandatory in a public health emergency?"<a class="essay-link" href="#">Read the essay ↗</a></span><span class="d"><b>High Commendation</b> · public-health law</span></div>
+            <p class="s">What it gave me</p>
+            <p>It broadened my horizons, and I learned a lot about the things I wrote — and how to research and cite sources. The research and critical thinking I'd built up in Model UN and debate became something I could finally put on the page and defend.</p>
+          </div>
+
+          <div class="subhead">Certificates</div>
+          <div class="slots">
+            <div class="slot"><span class="cap">Certificate — Commendation</span></div>
+            <div class="slot"><span class="cap">Certificate — High Commendation</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CURRENTLY -->
+  <section class="currently" id="currently">
+    <div class="wrap">
+      <div class="head reveal"><span class="mono">§03 · Currently</span><h2>Right now</h2><div class="rule"></div></div>
+      <ul class="now-list">
+        <li class="reveal">Preparing for BRITMUN 2027</li>
+        <li class="reveal">Writing The Watcher on weekends</li>
+        <li class="reveal">Playing football during lunch, and twice a week at my club</li>
+        <li class="reveal">Preparing for IGCSE mocks</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="map-section" id="map">
+    <div class="wrap">
+      <div class="head reveal"><span class="mono">§04 · Map</span><h2>Places I've been</h2><div class="rule"></div></div>
+      <div class="mapbox reveal" id="mapbox"></div>
+    </div>
+  </section>
+
+  <!-- GALLERY OVERLAY -->
+  <div class="gallery-overlay" id="gallery" role="dialog" aria-modal="true" aria-label="Gallery" hidden>
+    <button class="gallery-close" aria-label="Close gallery">×</button>
+    <div class="wrap">
+      <div class="head"><span class="mono">Gallery</span><div class="rule"></div></div>
+      <div class="gallery-grid">
+        <figure class="gslot"><img src="photo-1.jpg" alt="FOBISIAMUN conference"></figure>
+        <figure class="gslot"><img src="photo-2.jpg" alt="WYMUN conference"></figure>
+        <figure class="gslot"><img src="photo-3.jpg" alt="WYMUN conference"></figure>
+        <figure class="gslot"><img src="photo-4.jpg" alt="Traveling to a conference"></figure>
+        <figure class="gslot"><img src="photo-5.jpg" alt="Delegation in Seoul"></figure>
+        <figure class="gslot"><img src="photo-6.jpg" alt="Delegation in the city"></figure>
+        <figure class="gslot"><img src="photo-7.jpg" alt="Delegates signing placards"></figure>
+        <figure class="gslot"><img src="photo-8.jpg" alt="SEOMUN committee room"></figure>
+        <figure class="gslot"><img src="photo-9.jpg" alt="Conference ceremony"></figure>
+        <figure class="gslot"><img src="photo-10.jpg" alt="Model UN conference"></figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <footer class="contact" id="contact">
+    <div class="wrap grid">
+      <div class="name">Eric</div>
+      <div class="meta">
+        The British School of Beijing, Shunyi · Beijing<br>
+        <a href="mailto:eric09xiao@gmail.com">eric09xiao@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var els=document.querySelectorAll('.reveal');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.12});
+els.forEach(function(el){io.observe(el);});
+
+// project cards — accordion (one open at a time)
+var cards=document.querySelectorAll('.pcard');
+cards.forEach(function(card){
+  var head=card.querySelector('.pcard-head');
+  head.addEventListener('click',function(){
+    var was=card.classList.contains('open');
+    cards.forEach(function(c){c.classList.remove('open');c.querySelector('.pcard-head').setAttribute('aria-expanded','false');});
+    if(!was){card.classList.add('open');head.setAttribute('aria-expanded','true');}
+  });
+});
+
+// record filter (inside MUN card)
+var bars=document.querySelectorAll('.record');
+bars.forEach(function(rec){
+  var btns=rec.querySelectorAll('.bar button');
+  var acts=rec.querySelectorAll('.act');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.classList.remove('on');});b.classList.add('on');
+      var f=b.dataset.f;
+      acts.forEach(function(a){a.style.display=(f==='all'||a.dataset.act===f)?'':'none';});
+    });
+  });
+});
+
+// nav active
+var navlinks=document.querySelectorAll('nav .nl');
+var map={about:0,projects:1,currently:2,map:3,contact:4};
+var nio2=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){var idx=map[e.target.id];navlinks.forEach(function(l,i){l.classList.toggle('on',i===idx);});}});
+},{rootMargin:'-45% 0px -50% 0px',threshold:0});
+Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)nio2.observe(s);});
+
+// gallery overlay (open via Photos links, not in normal scroll flow)
+var galleryOverlay=document.getElementById('gallery');
+var photoLinks=document.querySelectorAll('.photos-link');
+function openGallery(){
+  galleryOverlay.hidden=false;
+  document.body.style.overflow='hidden';
+  galleryOverlay.scrollTop=0;
+}
+function closeGallery(){
+  galleryOverlay.hidden=true;
+  document.body.style.overflow='';
+}
+photoLinks.forEach(function(l){
+  l.addEventListener('click',function(e){
+    e.preventDefault();
+    openGallery();
+  });
+});
+galleryOverlay.querySelector('.gallery-close').addEventListener('click',closeGallery);
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&!galleryOverlay.hidden)closeGallery();
+});
+
+// Leaflet world map
+if(typeof L!=='undefined'&&document.getElementById('mapbox')){
+  var lmap=L.map('mapbox',{scrollWheelZoom:false,minZoom:2,maxBounds:[[-85,-180],[85,180]],maxBoundsViscosity:0.8});
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,noWrap:true,attribution:'&copy; OpenStreetMap'}).addTo(lmap);
+  lmap.fitBounds([[1.35,-118.24],[45.8,139.65]],{padding:[20,20]});
+  var cities=[
+    ['Beijing',39.9042,116.4074],
+    ['Tianjin',39.3434,117.3616],
+    ['Sanya',18.2528,109.5119],
+    ['Tokyo',35.6762,139.6503],
+    ['Seoul',37.5665,126.9780],
+    ['Jiangyin',31.9207,120.2850],
+    ['Guilin',25.2736,110.2900],
+    ['Harbin',45.8038,126.5349],
+    ['Chongqing',29.5630,106.5516],
+    ['Chengdu',30.5728,104.0668],
+    ['Los Angeles',34.0522,-118.2437],
+    ['Singapore',1.3521,103.8198],
+    ['Hong Kong',22.3193,114.1694],
+    ['Macau',22.1987,113.5439],
+    ['Guizhou',26.6470,106.6302],
+    ['Changbaishan',42.0067,128.0630],
+    ['Xi\u2019an',34.3416,108.9398],
+    ['Shenzhen',22.5431,114.0579],
+    ['Shanghai',31.2304,121.4737]
+  ];
+  cities.forEach(function(c){
+    L.circleMarker([c[1],c[2]],{radius:5,color:'#7A1F2B',weight:2,fillColor:'#7A1F2B',fillOpacity:.9}).addTo(lmap)
+      .bindTooltip('<span class="mp-name">'+c[0]+'</span><span class="mp-photo">Photo \u2014 to add</span>',{direction:'top',className:'map-tip'});
+  });
+}
+</script>
 </body>
 </html>
