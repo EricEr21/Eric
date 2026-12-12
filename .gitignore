@@ -1,0 +1,12 @@
+# Temporary / tooling files
+20261210202015-t13pha5g
+20261210202213-kmfr68j7
+20261212100858-p1tuhbv1
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node (if a build step is ever added)
+node_modules/
